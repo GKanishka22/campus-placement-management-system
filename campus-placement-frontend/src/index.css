@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Tailwind v4: register a class-based dark variant (default is prefers-color-scheme).
+   `dark:` utilities activate when an ancestor has the .dark class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Color tokens — deep academic green + warm gold, evoking convocation/achievement
+     rather than a generic SaaS blue or the common cream+terracotta AI default. */
+  --color-ink: #0f1a14;
+  --color-forest-900: #0e2a20;
+  --color-forest-700: #1b4332;
+  --color-forest-500: #2d6a4f;
+  --color-gold-500: #c9a227;
+  --color-gold-400: #dab94a;
+  --color-paper: #faf9f6;
+  --color-paper-dim: #f1efe9;
+  --color-slate-600: #4b5a54;
+  --color-slate-400: #8a978f;
+  --color-border: #e3e0d6;
+  --color-danger: #b3261e;
+  --color-success: #2d6a4f;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Dark theme: re-point the same tokens so every component using them
+   (bg-paper, text-ink, border-border, etc.) re-themes automatically —
+   no per-component dark: classes needed. Brand accents (forest/gold) stay
+   close to their light-mode values since they already read well on dark surfaces. */
+.dark {
+  --color-ink: #edf2ee;
+  --color-paper: #16261f;
+  --color-paper-dim: #0d1813;
+  --color-slate-600: #a8b6ae;
+  --color-slate-400: #74857b;
+  --color-border: #2a3d34;
+  --color-forest-500: #4f9271;
+  --color-gold-500: #d8b53c;
+  --color-gold-400: #e2c563;
+  --color-danger: #e2685f;
+  --color-success: #4f9271;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}

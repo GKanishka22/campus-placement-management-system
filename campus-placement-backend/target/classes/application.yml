@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: campus-placement-backend
+  profiles:
+    active: dev
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:c2FtcGxlU2VjdXJlUmFuZG9tS2V5Rm9ySldUU2lnbmluZ0luRGV2RW52aXJvbm1lbnRPbmx5MTIzNDU2}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}     # 24 hours
+  admin:
+    default-email: ${ADMIN_EMAIL:admin@campusplacement.com}
+    default-password: ${ADMIN_PASSWORD:Admin@1234}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  storage:
+    local:
+      base-dir: ${STORAGE_BASE_DIR:./uploads}
+      profile-photos-subdir: profile-photos
+      resumes-subdir: resumes

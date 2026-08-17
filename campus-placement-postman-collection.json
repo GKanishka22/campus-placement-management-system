@@ -1,0 +1,317 @@
+{
+  "info": {
+    "name": "Campus Placement Management System",
+    "description": "Full API collection for the Campus Placement Management System. Set the `baseUrl` variable (defaults to http://localhost:8080/api). Login or Register automatically captures the JWT into the `token` variable for all subsequent requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" },
+    { "key": "companyId", "value": "" },
+    { "key": "applicationId", "value": "" },
+    { "key": "resumeId", "value": "" },
+    { "key": "studentProfileId", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Ananya Sharma\",\n  \"email\": \"ananya@college.edu\",\n  \"password\": \"Passw0rd!\",\n  \"college\": \"NIT Srinagar\",\n  \"branch\": \"Information Technology\",\n  \"graduationYear\": 2027\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const data = pm.response.json();",
+                  "  pm.collectionVariables.set('token', data.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (Student)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ananya@college.edu\",\n  \"password\": \"Passw0rd!\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  pm.collectionVariables.set('token', data.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@campusplacement.com\",\n  \"password\": \"Admin@1234\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  pm.collectionVariables.set('token', data.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" }
+        }
+      ]
+    },
+    {
+      "name": "Student Profile",
+      "item": [
+        { "name": "Get My Profile", "request": { "method": "GET", "url": "{{baseUrl}}/profile/me" } },
+        {
+          "name": "Update My Profile",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/profile/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Ananya Sharma\",\n  \"college\": \"NIT Srinagar\",\n  \"branch\": \"Information Technology\",\n  \"graduationYear\": 2027,\n  \"cgpa\": 8.7,\n  \"skills\": \"Java, Spring Boot, React, MySQL\",\n  \"linkedinUrl\": \"https://linkedin.com/in/ananya\",\n  \"githubUrl\": \"https://github.com/ananya\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Upload Profile Photo",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/profile/me/photo",
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": [] }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Companies",
+      "item": [
+        {
+          "name": "List Companies",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/companies?page=0&size=10&search=&sortBy=name&sortDirection=asc",
+              "host": ["{{baseUrl}}"],
+              "path": ["companies"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" },
+                { "key": "search", "value": "" },
+                { "key": "sortBy", "value": "name" },
+                { "key": "sortDirection", "value": "asc" }
+              ]
+            }
+          }
+        },
+        { "name": "Get Company By Id", "request": { "method": "GET", "url": "{{baseUrl}}/companies/{{companyId}}" } },
+        {
+          "name": "Create Company (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/companies",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Goldman Sachs\",\n  \"role\": \"SDE Analyst\",\n  \"packageLpa\": 24,\n  \"internshipStipend\": 100000,\n  \"minCgpa\": 7.5,\n  \"requiredSkills\": \"Java, Spring Boot, SQL, Data Structures\",\n  \"recruitmentProcess\": \"Online Assessment -> Technical Interview -> HR\",\n  \"officialWebsite\": \"https://goldmansachs.com\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const data = pm.response.json();",
+                  "  pm.collectionVariables.set('companyId', data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Company (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/companies/{{companyId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Goldman Sachs\",\n  \"role\": \"SDE Analyst II\",\n  \"packageLpa\": 26,\n  \"internshipStipend\": 110000,\n  \"minCgpa\": 7.5,\n  \"requiredSkills\": \"Java, Spring Boot, SQL, System Design\",\n  \"recruitmentProcess\": \"Online Assessment -> Technical Interview -> HR\",\n  \"officialWebsite\": \"https://goldmansachs.com\"\n}"
+            }
+          }
+        },
+        { "name": "Delete Company (Admin)", "request": { "method": "DELETE", "url": "{{baseUrl}}/companies/{{companyId}}" } }
+      ]
+    },
+    {
+      "name": "Applications",
+      "item": [
+        { "name": "List My Applications", "request": { "method": "GET", "url": "{{baseUrl}}/applications" } },
+        { "name": "Get Application Summary", "request": { "method": "GET", "url": "{{baseUrl}}/applications/summary" } },
+        {
+          "name": "Create Application",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/applications",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyId\": {{companyId}},\n  \"appliedDate\": \"2026-08-01\",\n  \"notes\": \"Referred by a senior\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const data = pm.response.json();",
+                  "  pm.collectionVariables.set('applicationId', data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Application",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/applications/{{applicationId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyId\": {{companyId}},\n  \"appliedDate\": \"2026-08-01\",\n  \"notes\": \"Updated notes after OA\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Application Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/applications/{{applicationId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ONLINE_ASSESSMENT\"\n}"
+            }
+          }
+        },
+        { "name": "Delete Application", "request": { "method": "DELETE", "url": "{{baseUrl}}/applications/{{applicationId}}" } }
+      ]
+    },
+    {
+      "name": "Resume & ATS",
+      "item": [
+        { "name": "List My Resumes", "request": { "method": "GET", "url": "{{baseUrl}}/resumes" } },
+        {
+          "name": "Upload Resume",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/resumes",
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": [] }]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const data = pm.response.json();",
+                  "  pm.collectionVariables.set('resumeId', data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        { "name": "Download Resume", "request": { "method": "GET", "url": "{{baseUrl}}/resumes/{{resumeId}}/download" } },
+        { "name": "Delete Resume", "request": { "method": "DELETE", "url": "{{baseUrl}}/resumes/{{resumeId}}" } },
+        { "name": "Analyze Resume (ATS)", "request": { "method": "POST", "url": "{{baseUrl}}/resumes/{{resumeId}}/analyze" } },
+        { "name": "Get ATS Analysis", "request": { "method": "GET", "url": "{{baseUrl}}/resumes/{{resumeId}}/analysis" } }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        { "name": "Student Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/student" } },
+        { "name": "Admin Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/admin" } }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "List Students",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/admin/students?page=0&size=10&search=",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "students"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" },
+                { "key": "search", "value": "" }
+              ]
+            }
+          }
+        },
+        { "name": "Delete Student", "request": { "method": "DELETE", "url": "{{baseUrl}}/admin/students/{{studentProfileId}}" } },
+        { "name": "List Companies (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/admin/companies" } }
+      ]
+    }
+  ]
+}
