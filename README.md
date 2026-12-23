@@ -2,7 +2,7 @@
 
 A full-stack web application for engineering students to manage their placement journey — profile, company directory, application tracker, resume ATS analysis, and analytics — plus an admin console for managing students and companies.
 
-Built as a portfolio-grade project: layered Spring Boot backend, JWT auth, role-based access control, a React + Tailwind frontend, and a rule-based ATS resume analyzer.
+Built as a portfolio-grade project: Layered Spring Boot backend, JWT auth, role-based access control, a React + Tailwind frontend, and a rule-based ATS resume analyzer.
 
 ---
 
